@@ -128,8 +128,6 @@
     background: radial-gradient(60% 60% at 50% 50%, #071219, #03060a 70%);
     color: var(--text);
     cursor: pointer;
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 40px));
-    mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 40px));
   }
 
   /* ── nome digitado + linha de energia ── */
@@ -246,6 +244,8 @@
 
   /* ── abertura: o portal cresce e abre um buraco na tela, revelando o túnel ── */
   .phase-open {
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 40px));
+    mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 40px));
     animation: hole 1.05s cubic-bezier(0.7, 0, 0.2, 1) forwards;
     pointer-events: none;
   }

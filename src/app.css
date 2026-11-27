@@ -2067,3 +2067,24 @@ h1, h2, h3 {
     transition: none;
   }
 }
+
+/* ── celular: sem backdrop-filter (refaz o desfoque a cada quadro da rolagem e trava) ── */
+@media (max-width: 1024px), (pointer: coarse) {
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .site-header {
+    background: rgba(3, 6, 10, 0.9);
+  }
+
+  .about-panel {
+    background: rgba(8, 15, 20, 0.92);
+  }
+
+  .scrolly-section--left .scrolly-panel,
+  .scrolly-section--right .scrolly-panel {
+    background: linear-gradient(135deg, rgba(6, 14, 22, 0.82), rgba(6, 14, 22, 0.55));
+  }
+}

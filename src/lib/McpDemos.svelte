@@ -1,5 +1,6 @@
 <script>
   import { onMount } from 'svelte';
+  import { isMobile, pixelRatio, onViewportResize } from './device.js';
   import { ACESFilmicToneMapping, Clock, FogExp2, PerspectiveCamera, Scene, Vector2, WebGLRenderer } from 'three';
   import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
   import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -52,7 +53,7 @@
 
   function init() {
     renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(pixelRatio());
     renderer.setClearColor(0x02050a, 1);
     renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
@@ -80,7 +81,7 @@
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     composer.setSize(w, h);
-    bloom.resolution.set(w / 2, h / 2);
+    bloom.resolution.set(w / (isMobile() ? 4 : 2), h / (isMobile() ? 4 : 2));
     camera.aspect = w / h;
     camera.fov = w / h < 0.9 ? 66 : 58;
     camera.updateProjectionMatrix();
@@ -169,8 +170,7 @@
       if (trackId) return;
       trackId = requestAnimationFrame(() => { trackId = null; track(); });
     };
-    const onResize = () => { resize(); align(); track(); };
-    window.addEventListener('resize', onResize);
+    const offResize = onViewportResize(() => { resize(); align(); track(); });
     window.addEventListener('scroll', onScroll, { passive: true });
     align();
     track();
@@ -180,7 +180,7 @@
       progressCur = activeIndex;
       renderFrame(0);
       return () => {
-        window.removeEventListener('resize', onResize);
+        offResize();
         window.removeEventListener('scroll', onScroll);
         scene.traverse((obj) => {
           obj.geometry?.dispose();
@@ -221,7 +221,7 @@
     return () => {
       if (frameId) cancelAnimationFrame(frameId);
       if (trackId) cancelAnimationFrame(trackId);
-      window.removeEventListener('resize', onResize);
+      offResize();
       window.removeEventListener('scroll', onScroll);
       stage.removeEventListener('mousemove', onMouse);
       document.removeEventListener('visibilitychange', onVisibility);

@@ -8,6 +8,7 @@
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import Lenis from 'lenis';
+  import { isMobile, pixelRatio, onViewportResize } from './device.js';
   import { hero, cta } from '../data.js';
   import {
     buildFibers, buildBinaryBands,
@@ -88,7 +89,7 @@
   // ── montagem ─────────────────────────────────────────────
   function init() {
     renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(pixelRatio());
     renderer.setClearColor(0x02050a, 1);
     renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
@@ -122,7 +123,7 @@
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     composer.setSize(w, h);
-    bloom.resolution.set(w / 2, h / 2);
+    bloom.resolution.set(w / (isMobile() ? 4 : 2), h / (isMobile() ? 4 : 2));
     camera.aspect = w / h;
     // tela estreita: abre o campo de visão para o objeto caber
     camera.fov = w / h < 0.8 ? 72 : 58;
@@ -191,6 +192,7 @@
     // não pelo progresso eased — o ease fica para a coreografia, e o fundo
     // nunca pode ficar bloqueando as seções de baixo.
     const fade = 1 - smooth(0.86, 1.0, progress.target);
+    document.documentElement.dataset.hero = fade > 0.999 ? 'opaco' : '';
     canvas.style.opacity = String(fade);
     if (vignette) vignette.style.opacity = String(fade);
     if (grain) grain.style.opacity = String(0.07 * fade);
@@ -220,6 +222,8 @@
       lenis.scrollTo(target, { offset: 0, duration: 1.2 });
     };
     window.addEventListener('click', anchorHandler);
+    // a barra de endereço do celular não deve recalcular os gatilhos no meio da rolagem
+    ScrollTrigger.config({ ignoreMobileResize: true });
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
 
@@ -232,12 +236,14 @@
     }));
 
     // textos: entram com fade + blur + subida, saem com blur
+    // no celular sem blur: animar filter a cada quadro da rolagem pesa demais
+    const blur = (px) => (isMobile() ? {} : { filter: `blur(${px}px)` });
     wrapper.querySelectorAll('.scrolly-section').forEach((section, i, all) => {
       const panel = section.querySelector('.scrolly-panel');
       const last = i === all.length - 1;
       const tl = gsap.timeline();
-      tl.fromTo(panel, { opacity: 0, filter: 'blur(14px)', y: 60 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.4, ease: 'power2.out' }, 0);
-      if (!last) tl.to(panel, { opacity: 0, filter: 'blur(12px)', y: -50, duration: 0.3, ease: 'power2.in' }, 0.7);
+      tl.fromTo(panel, { opacity: 0, ...blur(14), y: 60 }, { opacity: 1, ...blur(0), y: 0, duration: 0.4, ease: 'power2.out' }, 0);
+      if (!last) tl.to(panel, { opacity: 0, ...blur(12), y: -50, duration: 0.3, ease: 'power2.in' }, 0.7);
       scrollTriggers.push(ScrollTrigger.create({
         trigger: section,
         start: 'top 85%',
@@ -252,14 +258,13 @@
     reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     init();
 
-    const onResize = () => resize();
-    window.addEventListener('resize', onResize);
+    const offResize = onViewportResize(() => resize());
 
     if (reducedMotion) {
       applyScene(0.3, 0, 0.016);
       composer.render();
       return () => {
-        window.removeEventListener('resize', onResize);
+        offResize();
         renderer.dispose();
       };
     }
@@ -282,7 +287,7 @@
 
     return () => {
       if (frameId) cancelAnimationFrame(frameId);
-      window.removeEventListener('resize', onResize);
+      offResize();
       window.removeEventListener('mousemove', onMouse);
       document.removeEventListener('visibilitychange', onVisibility);
       if (anchorHandler) window.removeEventListener('click', anchorHandler);
@@ -292,6 +297,7 @@
       lenis?.destroy();
       lenis = null;
       document.documentElement.style.scrollBehavior = '';
+      delete document.documentElement.dataset.hero;
       scene.traverse((obj) => {
         obj.geometry?.dispose();
         const m = obj.material;

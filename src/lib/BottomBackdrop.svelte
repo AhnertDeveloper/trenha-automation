@@ -1,5 +1,6 @@
 <script>
   import { onMount } from 'svelte';
+  import { isMobile, pixelRatio, onViewportResize } from './device.js';
   import { ACESFilmicToneMapping, Clock, FogExp2, Group, PerspectiveCamera, Scene, Vector2, WebGLRenderer } from 'three';
   import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
   import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -61,9 +62,12 @@
     camera.rotateZ(mouse.x * -0.03 + Math.sin(t * 0.2) * 0.01);
   }
 
+  let lite = false; // celular: sem bloom
+
   function init() {
+    lite = isMobile();
     renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(pixelRatio());
     renderer.setClearColor(0x02050a, 1);
     renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.72;
@@ -96,7 +100,7 @@
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     composer.setSize(w, h);
-    bloom.resolution.set(w / 2, h / 2);
+    bloom.resolution.set(w / (lite ? 4 : 2), h / (lite ? 4 : 2));
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
@@ -105,15 +109,17 @@
     if (!isVisible) { frameId = null; return; }
     const dt = Math.min(clock.getDelta(), 0.05) || 0.016;
     const t = clock.getElapsedTime();
-    applyFrame(t, dt);
-    composer.render();
+    // o hero é opaco e cobre este fundo: só desenha quando ele começa a sumir
+    if (document.documentElement.dataset.hero !== 'opaco') {
+      applyFrame(t, dt);
+      if (lite) renderer.render(scene, camera); else composer.render();
+    }
     frameId = requestAnimationFrame(loop);
   }
 
   onMount(() => {
     init();
-    const onResize = () => resize();
-    window.addEventListener('resize', onResize);
+    const offResize = onViewportResize(() => resize());
 
     const onMouse = (e) => {
       mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -142,7 +148,7 @@
     return () => {
       clearTimeout(timeout);
       if (frameId) cancelAnimationFrame(frameId);
-      window.removeEventListener('resize', onResize);
+      offResize();
       window.removeEventListener('mousemove', onMouse);
       document.removeEventListener('visibilitychange', onVisibility);
       scene.traverse((obj) => {
