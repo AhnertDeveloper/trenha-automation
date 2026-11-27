@@ -1,0 +1,23 @@
+{
+  "name": "trenha-automation",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "svelte": "^5.57.3",
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.28",
+    "three": "^0.187.0"
+  },
+  "description": "Portfólio Trenha — automação inteligente com MCPs. Site de página única (Svelte 5 + Vite + Three.js).",
+  "author": "Ahnert"
+}
