@@ -114,27 +114,11 @@ export const portfolio = {
       link: '#',
     },
     {
-      title: 'Pedido → ordem de venda',
-      status: 'Em produção',
-      visual: 'erp',
-      desc: 'O pedido feito no app do vendedor passa pela API em Laravel e chega ao ERP do cliente, com as regras de cada um. Já são 12 ERPs integrados, do SAP ao Bling.',
-      tags: ['SAPUI5', 'Laravel', '12 ERPs', 'Filas'],
-      link: '#',
-    },
-    {
       title: 'CLIs para agentes',
       status: 'Em uso diário',
       visual: 'cli',
       desc: 'Comandos que deixam o agente trabalhar com segurança: banco só com SELECT, impacto de uma mudança no código, branches de cada demanda e checklist de testes.',
       tags: ['CLI', 'MySQL', 'Git', 'Segurança'],
-      link: '#',
-    },
-    {
-      title: 'Ambiente de cliente automatizado',
-      status: 'Em uso',
-      visual: 'deploy',
-      desc: 'Um roteiro pergunta as variáveis do cliente novo e monta tudo: frontend, backend, Cloud Build e os arquivos de regra do cliente.',
-      tags: ['Cloud Build', 'Automação', 'Laravel', 'SAPUI5'],
       link: '#',
     },
     {

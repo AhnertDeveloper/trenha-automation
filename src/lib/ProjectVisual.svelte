@@ -12,26 +12,7 @@
     </linearGradient>
   </defs>
 
-  {#if kind === 'deploy'}
-    <!-- roteiro de ambiente novo: perguntas à esquerda, etapas montadas à direita -->
-    <rect x="30" y="18" width="128" height="136" rx="8" fill="#05090c" stroke="var(--border-strong)" />
-    <text x="42" y="36" class="mono t-dim" font-size="8">novo cliente</text>
-    {#each [['nome', 'acme'], ['IP fixo', '10.0.4.21'], ['ecommerce', 'sim'], ['integração', 'SAP']] as [q, v], i}
-      <text x="42" y={56 + i * 24} class="mono t-cyan type" font-size="7" style="animation-delay:{i * 0.4}s">{q}?</text>
-      <text x="42" y={67 + i * 24} class="mono t-text type" font-size="8" style="animation-delay:{i * 0.4 + 0.2}s">› {v}</text>
-    {/each}
-    <path class="flow" d="M158 86 H186" />
-    {#each [['frontend', 'subdomínio + build'], ['backend', 'API + banco'], ['Cloud Build', 'gatilho de deploy'], ['regras', 'Exits do cliente']] as [step, sub], i}
-      <g class="row" style="animation-delay:{0.6 + i * 0.45}s">
-        <rect x="186" y={20 + i * 34} width="144" height="28" rx="6" fill="url(#pv-win-{kind})" stroke={i === 3 ? 'var(--amber)' : 'var(--matrix-dim)'} />
-        <circle cx="200" cy={34 + i * 34} r="6" fill="rgba(0,255,156,0.15)" stroke="var(--matrix)" />
-        <path d={`M197 ${34 + i * 34} l2 2.5 l4 -5`} fill="none" stroke="var(--matrix)" stroke-width="1.4" />
-        <text x="214" y={32 + i * 34} class="mono t-text" font-size="8">{step}</text>
-        <text x="214" y={42 + i * 34} class="mono t-dim" font-size="6.5">{sub}</text>
-      </g>
-    {/each}
-
-  {:else if kind === 'browser'}
+  {#if kind === 'browser'}
     <!-- navegador com refs e cursor clicando -->
     <rect x="34" y="16" width="292" height="142" rx="8" fill="url(#pv-win-{kind})" stroke="var(--border-strong)" />
     <circle cx="48" cy="28" r="3" fill="#ff6b6b" opacity=".7" />
@@ -68,34 +49,6 @@
     <rect class="ctx" x="86" y="132" width="70" height="7" rx="3.5" fill="var(--matrix)" />
     <text x="292" y="139" class="mono t-matrix" font-size="7">22k</text>
     <rect class="caret" x="44" y="124" width="5" height="2" fill="var(--matrix)" />
-
-  {:else if kind === 'erp'}
-    <!-- fluxo app → API → um dos 12 ERPs -->
-    <path class="flow" d="M80 85 H128" />
-    <path class="flow" d="M188 85 H212" />
-    <g>
-      <rect x="38" y="49" width="42" height="72" rx="8" fill="url(#pv-win-{kind})" stroke="var(--matrix)" />
-      <rect x="45" y="61" width="28" height="5" rx="2" fill="rgba(232,243,238,0.2)" />
-      <rect x="45" y="71" width="28" height="12" rx="2" fill="rgba(0,255,156,0.18)" />
-      <rect x="45" y="89" width="20" height="4" rx="2" fill="rgba(232,243,238,0.12)" />
-      <rect x="45" y="97" width="24" height="4" rx="2" fill="rgba(232,243,238,0.12)" />
-      <text x="59" y="137" class="mono t-dim" font-size="8" text-anchor="middle">app</text>
-    </g>
-    <g>
-      <rect x="128" y="62" width="60" height="46" rx="8" fill="url(#pv-win-{kind})" stroke="var(--cyan)" />
-      <text x="158" y="83" class="mono t-cyan" font-size="9" text-anchor="middle">API</text>
-      <text x="158" y="96" class="mono t-dim" font-size="7" text-anchor="middle">Laravel</text>
-      <text x="158" y="124" class="mono t-dim" font-size="7" text-anchor="middle">regra do cliente</text>
-    </g>
-    <rect x="212" y="14" width="124" height="142" rx="8" fill="#05090c" stroke="var(--border-strong)" />
-    <text x="222" y="28" class="mono t-amber" font-size="7">12 ERPs</text>
-    {#each ['SAP', 'SAP B1', 'Datasul', 'Protheus', 'Winthor', 'Consinco', 'Sankhya', 'Omie', 'Bling', 'A1', 'Avisnet', 'MCI'] as erp, i}
-      <g class="erp" style="animation-delay:{i * 0.5}s">
-        <rect x={220 + (i % 2) * 56} y={34 + Math.floor(i / 2) * 20} width="52" height="16" rx="4" fill="rgba(255,209,102,0.05)" stroke="rgba(255,209,102,0.35)" />
-        <text x={246 + (i % 2) * 56} y={45 + Math.floor(i / 2) * 20} class="mono t-text" font-size="7" text-anchor="middle">{erp}</text>
-      </g>
-    {/each}
-    <circle class="packet p1" r="3.5" fill="var(--matrix)" />
 
   {:else if kind === 'cli'}
     <!-- terminal com comandos seguros -->
@@ -135,7 +88,6 @@
   .t-matrix { fill: var(--matrix); }
   .t-amber { fill: var(--amber); }
 
-  .row { animation: fade-in 0.6s both; }
   .btn { animation: press 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   .ripple { animation: ripple 3s ease-out infinite; transform-box: fill-box; transform-origin: center; }
   .cursor { animation: cursor 3s ease-in-out infinite; }
@@ -143,9 +95,6 @@
   .ctx { animation: ctx 5s ease-in-out infinite; }
   .caret { animation: blink 1s steps(1) infinite; }
   .blink { animation: blink 1.6s steps(1) infinite; }
-  .flow { fill: none; stroke: var(--matrix-dim); stroke-width: 1.5; stroke-dasharray: 4 5; animation: dash 1.2s linear infinite; }
-  .packet { offset-path: path('M59 85 H212'); animation: travel 3.2s ease-in-out infinite; }
-  .erp rect { animation: erp-on 6s ease-in-out infinite; animation-delay: inherit; }
   .touch { animation: ripple 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 
   @keyframes fade-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
@@ -154,9 +103,6 @@
   @keyframes cursor { 0% { transform: translate(90px, -50px); } 45%, 100% { transform: translate(0, 0); } }
   @keyframes ctx { 0%, 100% { width: 70px; } 50% { width: 110px; } }
   @keyframes blink { 50% { opacity: 0; } }
-  @keyframes dash { to { stroke-dashoffset: -9; } }
-  @keyframes erp-on { 0%, 12%, 100% { fill: rgba(255,209,102,0.05); stroke: rgba(255,209,102,0.35); } 4% { fill: rgba(0,255,156,0.22); stroke: var(--matrix); } }
-  @keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 
   @media (prefers-reduced-motion: reduce) {
     .pv * { animation: none !important; }
