@@ -39,7 +39,7 @@
     {
       kicker: '02 · Orquestrar',
       title: 'Um contrato.<br/>Todo o <span>contexto</span>.',
-      body: 'O servidor expõe o que o modelo precisa saber e fazer: demandas, telas, APIs, arquivos. A IA chama, o MCP executa.',
+      body: 'O servidor expõe o que o modelo precisa saber e fazer: tarefas, telas, APIs, arquivos. A IA chama, o MCP executa.',
       side: 'right',
     },
     {

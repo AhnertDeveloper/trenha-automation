@@ -13,12 +13,12 @@
   </defs>
 
   {#if kind === 'board'}
-    <!-- quadro de demandas: quatro etapas, um card andando de coluna -->
+    <!-- quadro de tarefas: quatro etapas, um card andando de coluna -->
     {#each [['mapeada', 't-dim'], ['em dev', 't-cyan'], ['em testes', 't-amber'], ['testado', 't-matrix']] as [col, cls], i}
       <rect x={22 + i * 82} y="16" width="74" height="140" rx="7" fill="#05090c" stroke="var(--border-strong)" />
       <text x={30 + i * 82} y="31" class="mono {cls}" font-size="7.5">{col}</text>
     {/each}
-    {#each [[0, 40, 'DEM-41'], [0, 74, 'DEM-45'], [1, 40, 'DEM-38'], [2, 40, 'DEM-36'], [3, 40, 'DEM-31'], [3, 74, 'DEM-33']] as [c, y, code], i}
+    {#each [[0, 40, 'PROJ-41'], [0, 74, 'PROJ-45'], [1, 40, 'PROJ-38'], [2, 40, 'PROJ-36'], [3, 40, 'PROJ-31'], [3, 74, 'PROJ-33']] as [c, y, code], i}
       <g class="row" style="animation-delay:{i * 0.2}s">
         <rect x={28 + c * 82} y={y} width="62" height="28" rx="5" fill="url(#pv-win-{kind})" stroke="var(--border)" />
         <text x={34 + c * 82} y={y + 11} class="mono t-text" font-size="7">{code}</text>
@@ -27,7 +27,7 @@
     {/each}
     <g class="move">
       <rect x="110" y="74" width="62" height="28" rx="5" fill="rgba(0,255,156,0.12)" stroke="var(--matrix)" />
-      <text x="116" y="85" class="mono t-matrix" font-size="7">DEM-42</text>
+      <text x="116" y="85" class="mono t-matrix" font-size="7">PROJ-42</text>
       <text x="116" y="96" class="mono t-dim" font-size="6">3/3 testes ✓</text>
     </g>
 
@@ -60,7 +60,7 @@
     <!-- terminal do agente local com barra de contexto -->
     <rect x="30" y="16" width="300" height="142" rx="8" fill="#05090c" stroke="var(--border-strong)" />
     <text x="44" y="34" class="mono t-dim" font-size="8">agente · MCP do Trenha · chave trh_</text>
-    {#each [['t-matrix', '› ler_demanda  DEM-42'], ['t-text', '  3 ajustes · 0 dúvidas abertas'], ['t-text', '  marcar_teste  2 ok  + print'], ['t-cyan', '  registrar_nota  arquivos e o que não testou'], ['t-amber', '  mudar_etapa  em testes']] as [cls, line], i}
+    {#each [['t-matrix', '› ler_tarefa  PROJ-42'], ['t-text', '  3 ajustes · 0 dúvidas abertas'], ['t-text', '  marcar_teste  2 ok  + print'], ['t-cyan', '  registrar_nota  arquivos e o que não testou'], ['t-amber', '  mudar_etapa  em testes']] as [cls, line], i}
       <text x="44" y={54 + i * 15} class="mono {cls} type" font-size="8" style="animation-delay:{i * 0.5}s">{line}</text>
     {/each}
     <text x="44" y="138" class="mono t-dim" font-size="7">contexto</text>
@@ -78,7 +78,7 @@
     <rect x="150" y="64" width="60" height="42" rx="8" fill="url(#pv-win-{kind})" stroke="var(--matrix)" />
     <text x="180" y="83" class="mono t-matrix" font-size="9" text-anchor="middle">Trenha</text>
     <text x="180" y="96" class="mono t-dim" font-size="6.5" text-anchor="middle">eventos</text>
-    {#each [[40, 74, 'Jira', 'status'], [264, 74, 'Git', 'entregas'], [150, 14, 'Webhooks', 'Teams · Slack'], [150, 130, 'Agenda', 'demanda parada']] as [x, y, name, sub], i}
+    {#each [[40, 74, 'Jira', 'status'], [264, 74, 'Git', 'entregas'], [150, 14, 'Webhooks', 'Teams · Slack'], [150, 130, 'Agenda', 'tarefa parada']] as [x, y, name, sub], i}
       <g class="conn" style="animation-delay:{i * 0.75}s">
         <rect x={x} y={y} width={i < 2 ? 56 : 60} height="24" rx="5" fill="rgba(255,209,102,0.05)" stroke="rgba(255,209,102,0.35)" />
         <text x={x + (i < 2 ? 28 : 30)} y={y + 10} class="mono t-text" font-size="7" text-anchor="middle">{name}</text>
@@ -94,8 +94,8 @@
       <text x={67 + i * 56} y="34" class="mono {i === 0 ? 't-matrix' : 't-dim'}" font-size="6.5" text-anchor="middle">{prov}</text>
     {/each}
     <rect x="160" y="50" width="158" height="18" rx="6" fill="rgba(89,227,255,0.08)" stroke="var(--border)" />
-    <text x="168" y="62" class="mono t-cyan" font-size="7">quais demandas estão paradas?</text>
-    {#each [['t-dim', '› pensando…'], ['t-amber', '  listar_demandas  etapa=em testes'], ['t-text', '  DEM-36 e DEM-38 sem mudança há 4 dias.']] as [cls, line], i}
+    <text x="168" y="62" class="mono t-cyan" font-size="7">quais tarefas estão paradas?</text>
+    {#each [['t-dim', '› pensando…'], ['t-amber', '  listar_tarefas  etapa=em testes'], ['t-text', '  PROJ-36 e PROJ-38 sem mudança há 4 dias.']] as [cls, line], i}
       <text x="44" y={86 + i * 15} class="mono {cls} type" font-size="7.5" style="animation-delay:{i * 0.6}s">{line}</text>
     {/each}
     <text x="44" y="146" class="mono t-dim" font-size="7">ao vivo · websocket</text>
@@ -104,10 +104,10 @@
   {:else if kind === 'cli'}
     <!-- terminal com o comando trenha -->
     <rect x="30" y="16" width="300" height="142" rx="8" fill="#05090c" stroke="var(--border-strong)" />
-    <text x="44" y="36" class="mono t-matrix" font-size="8">$ trenha ler DEM-42</text>
+    <text x="44" y="36" class="mono t-matrix" font-size="8">$ trenha ler PROJ-42</text>
     <text x="44" y="50" class="mono t-text" font-size="8">  etapa  em desenvolvimento · 3 ajustes</text>
     <text x="44" y="62" class="mono t-text" font-size="8">  dúvidas abertas  0</text>
-    <text x="44" y="82" class="mono t-matrix" font-size="8">$ trenha teste DEM-42 2 ok --print tela.jpg</text>
+    <text x="44" y="82" class="mono t-matrix" font-size="8">$ trenha teste PROJ-42 2 ok --print tela.jpg</text>
     <text x="44" y="96" class="mono t-cyan" font-size="8">  teste 2 marcado · anexo enviado</text>
     <text x="44" y="116" class="mono t-matrix" font-size="8">$ trenha git-sync ./repo</text>
     <text x="44" y="130" class="mono t-cyan" font-size="8">  2 entregas novas registradas</text>

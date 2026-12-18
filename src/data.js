@@ -4,11 +4,11 @@
 
 export const site = {
   name: 'Trenha',                    // EDITÁVEL: marca
-  tagline: 'Demandas com prova, agentes com limite',   // EDITÁVEL: tagline
+  tagline: 'Tarefas com prova, agentes com limite',   // EDITÁVEL: tagline
   subtagline:
-    'O Trenha organiza cada demanda de desenvolvimento — mapeamento, provas, dúvidas, testes e entregas — e dá aos agentes de IA ferramentas MCP para trabalhar nela com segurança.', // EDITÁVEL: sub-tagline do hero
+    'O Trenha organiza cada tarefa de desenvolvimento — mapeamento, provas, dúvidas, testes e entregas — e dá aos agentes de IA ferramentas MCP para trabalhar nela com segurança.', // EDITÁVEL: sub-tagline do hero
   description:
-    'Trenha: plataforma de demandas de desenvolvimento com servidor MCP para agentes de IA, navegador controlado pelo agente e IA local ou na nuvem.', // EDITÁVEL: meta description
+    'Trenha: plataforma de tarefas de desenvolvimento com servidor MCP para agentes de IA, navegador controlado pelo agente e IA local ou na nuvem.', // EDITÁVEL: meta description
   email: 'ahnerttrenha@gmail.com', // EDITÁVEL: e-mail de contato
   founded: '2024',                    // EDITÁVEL: ano de fundação
 };
@@ -22,7 +22,7 @@ export const nav = [
 ];
 
 export const hero = {
-  badge: 'Trenha — Demandas e agentes de IA',
+  badge: 'Trenha — Tarefas e agentes de IA',
   primaryCta: { label: 'Ver ferramentas', href: '#portfolio' },
   secondaryCta: { label: 'Falar comigo', href: '#contato' },
 };
@@ -31,8 +31,8 @@ export const about = {
   kicker: '01 · Sobre',
   title: 'O que é o <span>Trenha</span>',
   body: [
-    'O Trenha é onde a demanda de desenvolvimento vive do começo ao fim: o mapeamento com cada afirmação ligada à sua prova, os ajustes por arquivo e linha, as dúvidas que travam a implementação, o checklist de testes e por onde a entrega já passou. Cada empresa é um workspace isolado.',
-    'Os agentes de IA usam o mesmo Trenha que o time: leem a demanda, registram notas, marcam testes com print e abrem dúvidas pelo servidor MCP, pela API ou pelo comando trenha. E o Trenha Automation dá a eles um navegador próprio para testar as telas.',
+    'O Trenha é onde a tarefa de desenvolvimento vive do começo ao fim: o mapeamento com cada afirmação ligada à sua prova, os ajustes por arquivo e linha, as dúvidas que travam a implementação, o checklist de testes e por onde a entrega já passou. Cada empresa é um workspace isolado.',
+    'Os agentes de IA usam o mesmo Trenha que o time: leem a tarefa, registram notas, marcam testes com print e abrem dúvidas pelo servidor MCP, pela API ou pelo comando trenha. E o Trenha Automation dá a eles um navegador próprio para testar as telas.',
   ],
   focus: ['MCP', 'Laravel', 'Livewire', 'Chrome', 'LLM local', 'Agentes'],
   stats: [
@@ -51,15 +51,15 @@ export const about = {
 export const services = {
   kicker: '02 · Recursos',
   title: 'O que o <span>Trenha</span> faz',
-  subtitle: 'Da demanda mapeada até a entrega testada, com o time e os agentes de IA trabalhando no mesmo lugar.',
+  subtitle: 'Da tarefa mapeada até a entrega testada, com o time e os agentes de IA trabalhando no mesmo lugar.',
   items: [
     {
       number: '01',
       icon: 'board',
       accent: 'matrix',
-      title: 'Demandas com prova',
-      text: 'Cada demanda guarda o mapeamento inteiro e passa por etapas e sprints num quadro que o time acompanha ao vivo.',
-      points: ['Afirmações ligadas ao trecho que prova', 'Dúvidas que travam a demanda até alguém responder', 'Checklist de testes com print de prova'],
+      title: 'Tarefas com prova',
+      text: 'Cada tarefa guarda o mapeamento inteiro e passa por etapas e sprints num quadro que o time acompanha ao vivo.',
+      points: ['Afirmações ligadas ao trecho que prova', 'Dúvidas que travam a tarefa até alguém responder', 'Checklist de testes com print de prova'],
       tags: ['Mapeamento', 'Quadro', 'Sprints', 'Testes'],
     },
     {
@@ -68,7 +68,7 @@ export const services = {
       accent: 'cyan',
       title: 'Servidor MCP para agentes',
       text: 'Uma chave trh_ libera o Trenha para qualquer agente: MCP, API REST ou o comando trenha, com as mesmas permissões.',
-      points: ['Ler, buscar e listar demandas', 'Registrar nota, entrega e teste', 'Abrir dúvida e mudar etapa'],
+      points: ['Ler, buscar e listar tarefas', 'Registrar nota, entrega e teste', 'Abrir dúvida e mudar etapa'],
       tags: ['MCP', 'API REST', 'CLI', 'Chaves'],
     },
     {
@@ -95,13 +95,13 @@ export const services = {
 export const portfolio = {
   kicker: '04 · Ferramentas',
   title: 'As peças do <span>Trenha</span>',
-  subtitle: 'Cada parte do Trenha, do quadro de demandas ao navegador do agente.',
+  subtitle: 'Cada parte do Trenha, do quadro de tarefas ao navegador do agente.',
   items: [
     {
       title: 'Trenha',
       status: 'Em uso diário',
       visual: 'board',
-      desc: 'Quadro de demandas multiempresa: mapeamento com provas, dúvidas, checklist de testes e entregas por ambiente, com avisos ao vivo pelo sino e por websocket.',
+      desc: 'Quadro de tarefas multiempresa: mapeamento com provas, dúvidas, checklist de testes e entregas por ambiente, com avisos ao vivo pelo sino e por websocket.',
       tags: ['Laravel', 'Livewire', 'Reverb', 'MySQL'],
       link: '#',
     },
@@ -117,7 +117,7 @@ export const portfolio = {
       title: 'MCP do Trenha',
       status: 'Em uso diário',
       visual: 'agent',
-      desc: 'O agente lê a demanda, segue o mapeamento, marca cada teste com a prova e deixa a nota do que fez — tudo registrado com o nome da chave que ele usou.',
+      desc: 'O agente lê a tarefa, segue o mapeamento, marca cada teste com a prova e deixa a nota do que fez — tudo registrado com o nome da chave que ele usou.',
       tags: ['MCP', 'Agentes', 'Permissões', 'Histórico'],
       link: '#',
     },
@@ -141,7 +141,7 @@ export const portfolio = {
       title: 'Conexões',
       status: 'Em uso',
       visual: 'sync',
-      desc: 'Puxa status e comentários do Jira, vira cada push em entrega, avisa demanda parada e manda os eventos para o chat do time, com assinatura HMAC.',
+      desc: 'Puxa status e comentários do Jira, vira cada push em entrega, avisa tarefa parada e manda os eventos para o chat do time, com assinatura HMAC.',
       tags: ['Jira', 'GitHub', 'Webhooks', 'Agenda'],
       link: '#',
     },
@@ -186,14 +186,14 @@ export const demos = {
 
 export const cta = {
   kicker: '05 · Contato',
-  title: 'Coloque suas demandas no <span>Trenha</span>',
+  title: 'Coloque suas tarefas no <span>Trenha</span>',
   body: 'Quer levar o Trenha para o seu time ou ligar seus agentes de IA a ele? Me chama e a gente conversa.',
   primary: { label: 'Me chamar', href: 'mailto:ahnerttrenha@gmail.com' }, // EDITÁVEL: e-mail
   secondary: { label: 'GitHub', href: 'https://github.com/AhnertDeveloper' }, // EDITÁVEL: perfil
 };
 
 export const footer = {
-  tagline: 'Demandas com prova, agentes com limite', // EDITÁVEL: tagline
+  tagline: 'Tarefas com prova, agentes com limite', // EDITÁVEL: tagline
   note: '© 2026 Trenha. Feito com Vite, Svelte e Three.js.', // EDITÁVEL
 };
 
