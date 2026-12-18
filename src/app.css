@@ -636,8 +636,14 @@ h1, h2, h3 {
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.15rem;
+}
+
+@media (max-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
@@ -1974,53 +1980,6 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
-/* 05 · play_music */
-
-@keyframes music-eq {
-  0%, 100% { transform: scaleY(0.25); }
-  50% { transform: scaleY(1); }
-}
-
-.music-thumb {
-  flex-shrink: 0;
-  width: 5cqw;
-  height: 2.8cqw;
-  border-radius: 0.5cqw;
-  background: linear-gradient(135deg, rgba(89, 227, 255, 0.35), rgba(0, 255, 156, 0.2));
-}
-
-.music-result.is-picked {
-  border-style: solid;
-  border-color: var(--matrix);
-  background: rgba(0, 255, 156, 0.1);
-  box-shadow: 0 0 14px rgba(0, 255, 156, 0.2);
-}
-
-.music-result.is-picked .scn-chip {
-  background: var(--matrix);
-}
-
-.music-eq {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.4cqw;
-  height: 2.4cqw;
-  flex-shrink: 0;
-}
-
-.music-eq span {
-  width: 0.6cqw;
-  height: 100%;
-  border-radius: 0.3cqw;
-  background: var(--matrix);
-  transform-origin: bottom;
-  transform: scaleY(0.25);
-}
-
-.music-eq.is-playing span {
-  animation: music-eq 0.8s ease-in-out infinite;
-}
-
 @media (max-width: 1024px) {
   .demos-shell {
     grid-template-columns: 1fr;
@@ -2055,7 +2014,6 @@ h1, h2, h3 {
   .scn,
   .scn-flow,
   .scn-caret,
-  .music-eq span,
   .flow-state-rec {
     animation: none;
     transition: none;

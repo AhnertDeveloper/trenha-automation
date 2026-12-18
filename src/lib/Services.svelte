@@ -10,8 +10,10 @@
       <path d="M6 7l3.5 3M18 7l-3.5 3M6 17l3.5-3M18 17l-3.5-3" />
     {:else if kind === 'agent'}
       <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M12 15h5" />
-    {:else if kind === 'erp'}
-      <ellipse cx="12" cy="5" rx="7" ry="2.5" /><path d="M5 5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5" /><path d="M5 11v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" />
+    {:else if kind === 'board'}
+      <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16M15 4v16" /><path d="M5 8h2M11 8h2M11 11h2M17 8h2" />
+    {:else if kind === 'sync'}
+      <path d="M4 12a8 8 0 0 1 13.7-5.6L20 9" /><path d="M20 4v5h-5" /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15" /><path d="M4 20v-5h5" />
     {:else}
       <rect x="7" y="2" width="10" height="20" rx="2" /><path d="M10 18h4M10 7h4M10 11h4" />
     {/if}

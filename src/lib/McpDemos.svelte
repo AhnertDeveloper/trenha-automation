@@ -12,7 +12,6 @@
   import FlowScene from './scenes/FlowScene.svelte';
   import BatchScene from './scenes/BatchScene.svelte';
   import AuditScene from './scenes/AuditScene.svelte';
-  import MusicScene from './scenes/MusicScene.svelte';
 
   // cena animada de cada ferramenta (por nome da tool em data.js)
   const SCENES = {
@@ -20,7 +19,6 @@
     browser_flow: FlowScene,
     browser_batch: BatchScene,
     browser_audit: AuditScene,
-    play_music: MusicScene,
   };
 
   // ═══════════════════════════════════════════════════════
@@ -45,7 +43,7 @@
 
   // núcleo do MCP montado e calmo, esperando no fim do túnel
   const CORE_STATE = { assemble: 1, build: 1, explode: 0, calm: 0, orbit: 0 };
-  const TOOL_COLORS = [C.cyan, C.matrix, C.amber, C.ice, C.matrix];
+  const TOOL_COLORS = [C.cyan, C.matrix, C.amber, C.ice];
   let activeIndex = $state(0);
   // posição fracionária do scroll entre as demos (0 → n-1)
   let progress = 0;

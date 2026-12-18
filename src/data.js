@@ -4,99 +4,107 @@
 
 export const site = {
   name: 'Trenha',                    // EDITÁVEL: marca
-  tagline: 'Automação inteligente com MCPs',   // EDITÁVEL: tagline
+  tagline: 'Demandas com prova, agentes com limite',   // EDITÁVEL: tagline
   subtagline:
-    'Construo servidores MCP e automações com IA local ou na nuvem — tirando tarefas complexas do humano e levando para fluxos.', // EDITÁVEL: sub-tagline do hero
+    'O Trenha organiza cada demanda de desenvolvimento — mapeamento, provas, dúvidas, testes e entregas — e dá aos agentes de IA ferramentas MCP para trabalhar nela com segurança.', // EDITÁVEL: sub-tagline do hero
   description:
-    'Portfólio de desenvolvedor focado em automação: MCPs, IA local e em nuvem, integração de sistemas e fluxos de trabalho.', // EDITÁVEL: meta description
+    'Trenha: plataforma de demandas de desenvolvimento com servidor MCP para agentes de IA, navegador controlado pelo agente e IA local ou na nuvem.', // EDITÁVEL: meta description
   email: 'ahnerttrenha@gmail.com', // EDITÁVEL: e-mail de contato
   founded: '2024',                    // EDITÁVEL: ano de fundação
 };
 
 export const nav = [
   { label: 'Sobre', href: '#sobre' },
-  { label: 'Serviços', href: '#servicos' },
+  { label: 'Recursos', href: '#servicos' },
   { label: 'Demos', href: '#demos' },
-  { label: 'Portfólio', href: '#portfolio' },
+  { label: 'Ferramentas', href: '#portfolio' },
   { label: 'Contato', href: '#contato' },
 ];
 
 export const hero = {
-  badge: 'Portfólio — Desenvolvimento e IA',
-  primaryCta: { label: 'Ver portfólio', href: '#portfolio' },
+  badge: 'Trenha — Demandas e agentes de IA',
+  primaryCta: { label: 'Ver ferramentas', href: '#portfolio' },
   secondaryCta: { label: 'Falar comigo', href: '#contato' },
 };
 
 export const about = {
   kicker: '01 · Sobre',
-  title: 'Desenvolvedor de <span>automação</span> com IA',
+  title: 'O que é o <span>Trenha</span>',
   body: [
-    'Sou desenvolvedor full stack em uma plataforma de força de vendas B2B. Trabalho nas três pontas: o app do vendedor (SAPUI5, web e Cordova), a API em Laravel e a integração que leva cada pedido ao ERP do cliente, seja ele SAP, SAP Business One, TOTVS (Datasul, Protheus, Winthor, Consinco), Sankhya, Omie, Bling ou outro.',
-    'Em paralelo construo as ferramentas que tiram o trabalho repetitivo do caminho: servidores MCP que dão à IA acesso ao navegador, agentes de código rodando com LLM local e CLIs que deixam banco, testes e deploy seguros para um agente usar.',
+    'O Trenha é onde a demanda de desenvolvimento vive do começo ao fim: o mapeamento com cada afirmação ligada à sua prova, os ajustes por arquivo e linha, as dúvidas que travam a implementação, o checklist de testes e por onde a entrega já passou. Cada empresa é um workspace isolado.',
+    'Os agentes de IA usam o mesmo Trenha que o time: leem a demanda, registram notas, marcam testes com print e abrem dúvidas pelo servidor MCP, pela API ou pelo comando trenha. E o Trenha Automation dá a eles um navegador próprio para testar as telas.',
   ],
-  focus: ['SAPUI5', 'Laravel', 'SAP', 'TOTVS', 'Sankhya', 'MCP', 'LLM local'],
+  focus: ['MCP', 'Laravel', 'Livewire', 'Chrome', 'LLM local', 'Agentes'],
   stats: [
-    { value: '2024', label: 'Construindo com MCP e agentes' },
-    { value: '3', label: 'Camadas: app, API e ERP' },
-    { value: '12', label: 'ERPs integrados' },
-    { value: 'R$ 0', label: 'Por token no agente local' },
+    { value: '18', label: 'Ferramentas MCP do Trenha' },
+    { value: '30+', label: 'Ações no navegador do agente' },
+    { value: '10', label: 'Provedores de IA na conversa' },
+    { value: 'R$ 0', label: 'Por token com modelo local' },
   ],
   values: [
-    { icon: 'RO', title: 'Somente leitura por padrão', text: 'O agente consulta banco e sistemas sem poder gravar. A escrita passa por mim.' },
-    { icon: 'IA', title: 'IA local + nuvem', text: 'Modelo local para o dia a dia, nuvem quando a tarefa pede mais.' },
-    { icon: 'CT', title: 'Código transparente', text: 'Tudo versionado e revisado, com confirmação antes de commit e deploy.' },
+    { icon: 'PV', title: 'Afirmação com prova', text: 'Cada causa ou comportamento do mapeamento aponta o trecho que prova. O que não tem prova fica marcado como hipótese.' },
+    { icon: 'RO', title: 'Agente com limite', text: 'A chave do agente define se ele só lê, cria ou edita. Nada é apagado, e cada ação fica registrada com o nome da chave.' },
+    { icon: 'IA', title: 'IA local + nuvem', text: 'Modelo local para o dia a dia, nuvem quando a tarefa pede mais — na mesma conversa.' },
   ],
 };
 
 export const services = {
-  kicker: '02 · Serviços',
-  title: 'O que <span>faço</span>',
-  subtitle: 'Do pedido no celular do vendedor até a pedido no ERP do cliente, e as ferramentas de IA que aceleram esse trabalho.',
+  kicker: '02 · Recursos',
+  title: 'O que o <span>Trenha</span> faz',
+  subtitle: 'Da demanda mapeada até a entrega testada, com o time e os agentes de IA trabalhando no mesmo lugar.',
   items: [
     {
       number: '01',
-      icon: 'mcp',
+      icon: 'board',
       accent: 'matrix',
-      title: 'Servidores MCP',
-      text: 'Construo servidores MCP (Model Context Protocol) que dão a agentes de IA acesso controlado a sistemas reais.',
-      points: ['Navegador controlado pelo agente', 'Banco de dados só com leitura', 'Repositórios indexados para busca'],
-      tags: ['MCP', 'Chrome', 'Agentes', 'Ferramentas'],
+      title: 'Demandas com prova',
+      text: 'Cada demanda guarda o mapeamento inteiro e passa por etapas e sprints num quadro que o time acompanha ao vivo.',
+      points: ['Afirmações ligadas ao trecho que prova', 'Dúvidas que travam a demanda até alguém responder', 'Checklist de testes com print de prova'],
+      tags: ['Mapeamento', 'Quadro', 'Sprints', 'Testes'],
     },
     {
       number: '02',
-      icon: 'agent',
+      icon: 'mcp',
       accent: 'cyan',
-      title: 'Agentes de código',
-      text: 'Monto agentes que trabalham no código com LLM local (llama.cpp) ou Claude, com regras do projeto.',
-      points: ['Plugins de contexto enxuto', 'Controle de tarefas e anti-loop', 'Testes de tela no navegador'],
-      tags: ['OpenCode', 'llama.cpp', 'Claude', 'Plugins'],
+      title: 'Servidor MCP para agentes',
+      text: 'Uma chave trh_ libera o Trenha para qualquer agente: MCP, API REST ou o comando trenha, com as mesmas permissões.',
+      points: ['Ler, buscar e listar demandas', 'Registrar nota, entrega e teste', 'Abrir dúvida e mudar etapa'],
+      tags: ['MCP', 'API REST', 'CLI', 'Chaves'],
     },
     {
       number: '03',
-      icon: 'erp',
+      icon: 'agent',
       accent: 'amber',
-      title: 'Integração com ERP',
-      text: 'Levo dados entre a plataforma de vendas e o ERP do cliente, nos dois sentidos, seja qual for o ERP.',
-      points: ['Pedido vira ordem de venda no ERP', 'Clientes, preço, estoque e títulos sincronizados', 'Ajustes em ABAP, Progress e APIs REST'],
-      tags: ['SAP', 'SAP B1', 'TOTVS', 'Sankhya', 'Omie', 'Bling'],
+      title: 'Navegador do agente',
+      text: 'O Trenha Automation é um MCP que controla o Chrome numa aba só da sessão, para o agente testar telas sozinho.',
+      points: ['Snapshot com refs para clicar e digitar', 'Fluxos gravados que rodam sem gastar modelo', 'Auditoria de página em um comando'],
+      tags: ['MCP', 'Chrome', 'Fluxos', 'Auditoria'],
     },
     {
       number: '04',
-      icon: 'app',
+      icon: 'sync',
       accent: 'matrix',
-      title: 'App e API de vendas',
-      text: 'Desenvolvo o app do vendedor e a API que sustenta ele, com regras isoladas por cliente.',
-      points: ['Telas SAPUI5 na web, Android e iOS', 'API em Laravel com MySQL', 'Regras por cliente sem afetar os outros'],
-      tags: ['SAPUI5', 'Cordova', 'Laravel', 'MySQL'],
+      title: 'Conexões e IA',
+      text: 'O Trenha conversa com as ferramentas do time e com o modelo que você escolher.',
+      points: ['Jira, Git e webhooks para Teams, Slack e Discord', 'Busca por significado com embeddings', 'Conversa com IA local ou na nuvem'],
+      tags: ['Jira', 'Git', 'Webhooks', 'LLM'],
     },
   ],
 };
 
 export const portfolio = {
-  kicker: '04 · Portfólio',
-  title: '<span>Projetos</span> & entrega',
-  subtitle: 'Ferramentas que construí e uso no dia a dia. Nomes de clientes ficam de fora.',
+  kicker: '04 · Ferramentas',
+  title: 'As peças do <span>Trenha</span>',
+  subtitle: 'Cada parte do Trenha, do quadro de demandas ao navegador do agente.',
   items: [
+    {
+      title: 'Trenha',
+      status: 'Em uso diário',
+      visual: 'board',
+      desc: 'Quadro de demandas multiempresa: mapeamento com provas, dúvidas, checklist de testes e entregas por ambiente, com avisos ao vivo pelo sino e por websocket.',
+      tags: ['Laravel', 'Livewire', 'Reverb', 'MySQL'],
+      link: '#',
+    },
     {
       title: 'Trenha Automation',
       status: 'Em uso diário',
@@ -106,27 +114,35 @@ export const portfolio = {
       link: '#demos',
     },
     {
-      title: 'Agente de código local',
+      title: 'MCP do Trenha',
       status: 'Em uso diário',
       visual: 'agent',
-      desc: 'Agente no OpenCode rodando com llama.cpp na própria máquina. Plugins próprios enxugam o contexto, acompanham as tarefas e interrompem loops.',
-      tags: ['LLM local', 'llama.cpp', 'OpenCode', 'Plugins'],
+      desc: 'O agente lê a demanda, segue o mapeamento, marca cada teste com a prova e deixa a nota do que fez — tudo registrado com o nome da chave que ele usou.',
+      tags: ['MCP', 'Agentes', 'Permissões', 'Histórico'],
       link: '#',
     },
     {
-      title: 'CLIs para agentes',
+      title: 'Comando trenha',
       status: 'Em uso diário',
       visual: 'cli',
-      desc: 'Comandos que deixam o agente trabalhar com segurança: banco só com SELECT, impacto de uma mudança no código, branches de cada demanda e checklist de testes.',
-      tags: ['CLI', 'MySQL', 'Git', 'Segurança'],
+      desc: 'O mesmo acesso do MCP direto no terminal do agente, mais o envio de anexos e a leitura do git local para registrar entregas.',
+      tags: ['CLI', 'Git', 'Anexos', 'Entregas'],
       link: '#',
     },
     {
-      title: 'Teste no iPhone sem build',
+      title: 'IA do Trenha',
       status: 'Em uso',
-      visual: 'ios',
-      desc: 'Servidor local que mostra a versão de produção e a corrigida lado a lado no Safari do iPhone, com os eventos de toque na tela, sem gerar o app.',
-      tags: ['iOS', 'WebKit', 'Cordova', 'Testes'],
+      visual: 'ia',
+      desc: 'Conversa com Anthropic, OpenAI, Gemini, OpenRouter, Ollama ou um servidor local. A resposta chega ao vivo, com raciocínio, ferramentas usadas e tokens por segundo.',
+      tags: ['LLM local', 'Nuvem', 'Ferramentas', 'Websocket'],
+      link: '#',
+    },
+    {
+      title: 'Conexões',
+      status: 'Em uso',
+      visual: 'sync',
+      desc: 'Puxa status e comentários do Jira, vira cada push em entrega, avisa demanda parada e manda os eventos para o chat do time, com assinatura HMAC.',
+      tags: ['Jira', 'GitHub', 'Webhooks', 'Agenda'],
       link: '#',
     },
   ],
@@ -135,7 +151,7 @@ export const portfolio = {
 export const demos = {
   kicker: '03 · Demonstrações',
   title: 'O MCP em <span>ação</span>',
-  subtitle: 'As ferramentas do Trenha Automation, sessão por sessão. Faça o scroll: o núcleo atravessa cada seção.',
+  subtitle: 'O navegador do agente no Trenha Automation, ferramenta por ferramenta. Faça o scroll: o núcleo atravessa cada seção.',
   items: [
     {
       number: '01',
@@ -165,26 +181,19 @@ export const demos = {
       text: 'Erros de console, requisições 4xx/5xx, imagens quebradas, campos sem rótulo, contraste WCAG AA, IDs duplicados, lang/title/h1 e LCP, CLS, FCP, TTFB e peso — um comando só.',
       example: 'browser_audit({})',
     },
-    {
-      number: '05',
-      tool: 'play_music',
-      title: 'Mídia sem sair do fluxo',
-      text: 'Busca a query no YouTube e toca o primeiro resultado — ou o da posição index — sem sair da conversa.',
-      example: 'play_music({ query: "música de foco", index: 1 })',
-    },
   ],
 };
 
 export const cta = {
   kicker: '05 · Contato',
-  title: 'Transforme uma tarefa complexa em <span>fluxo</span>',
-  body: 'Tem uma tarefa repetitiva, uma integração com ERP ou um agente de IA para construir? Me chama e a gente transforma em fluxo.',
+  title: 'Coloque suas demandas no <span>Trenha</span>',
+  body: 'Quer levar o Trenha para o seu time ou ligar seus agentes de IA a ele? Me chama e a gente conversa.',
   primary: { label: 'Me chamar', href: 'mailto:ahnerttrenha@gmail.com' }, // EDITÁVEL: e-mail
   secondary: { label: 'GitHub', href: 'https://github.com/AhnertDeveloper' }, // EDITÁVEL: perfil
 };
 
 export const footer = {
-  tagline: 'Automação inteligente com MCPs', // EDITÁVEL: tagline
+  tagline: 'Demandas com prova, agentes com limite', // EDITÁVEL: tagline
   note: '© 2026 Trenha. Feito com Vite, Svelte e Three.js.', // EDITÁVEL
 };
 
